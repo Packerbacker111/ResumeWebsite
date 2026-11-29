@@ -655,3 +655,13 @@ test("mint editorial homepage leads with the résumé, portrait, and visible lab
   assert.match(styles, /--accent:\s*#b9edc8/);
   assert.match(styles, /prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.evidence-disclosure\[open\] \.evidence-reveal/);
 });
+
+test("career timeline highlights one current role and preserves chronological dates", () => {
+  const career = html.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.equal((career.match(/class="timeline-card"/g) || []).length, 3);
+  assert.equal((career.match(/class="career-now">Current role</g) || []).length, 1);
+  assert.deepEqual([...career.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]),
+    ["2025-07", "2024-06", "2024-11", "2023-05", "2024-05"]);
+  assert.match(career, /Joined Equity Residential in July 2025; continued in the role/);
+  assert.match(career, /href="content\/SRegelbruggeResume\.pdf"/);
+});
