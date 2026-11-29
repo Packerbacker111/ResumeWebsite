@@ -9,7 +9,7 @@ My personal portfolio, bringing together security operations, offensive testing,
 ## What’s inside
 
 - **Selected work.** The homepage leads with the observed endpoint investigation result and links to case studies on endpoint telemetry, Microsoft Entra automation, and vulnerability validation.
-- **Project stories.** The endpoint case includes an illustrative evidence walkthrough. The other stories cover Entra routing, HackerOne validation, and RPM’s development and interface preview.
+- **Project stories.** The endpoint case includes an illustrative evidence walkthrough. The other stories cover Entra routing, bug bounty report validation, and RPM’s development and interface preview.
 - **Professional background:** work history, education, certifications, cybersecurity competitions, and a downloadable résumé.
 - **Interactive design.** Light and dark themes, a Response Lab built for desktop and mobile, and a searchable quick-jump palette. Open Quick jump from the navigation with a click, tap, or Tab then Enter.
 - **Shareable lab cases.** Open the endpoint, sign-in, and mailbox investigations from the homepage with `#lab-endpoint`, `#lab-identity`, and `#lab-mailbox`.
@@ -87,6 +87,22 @@ python tools/optimize_portrait.py --check
 ```
 
 Deployment regenerates the variants and excludes the full-size original from the published site. `images/portrait/manifest.json` records the source fingerprint and generated file sizes and hashes.
+
+## Editorial homepage
+
+The home page keeps the mint-on-dark identity, leads with the analyst’s role,
+résumé and portrait, and offers three ways into the case studies. A dedicated
+Response Lab example shows the existing fictional endpoint timeline immediately,
+with an optional note about what to check next. It is not employer telemetry and
+does not suggest a verdict. The note works without JavaScript, and its reveal
+does not run under reduced motion. The full Response Lab and Field Lab remain
+separate destinations.
+
+Open a same-repository draft PR against `master` to request an Azure
+Static Web Apps review environment. The PR build marks the staged content
+`noindex`; the production build is unchanged. Preview URLs are not private,
+so use only information already intended for the public portfolio. Closing
+the PR removes the preview. Merging is a separate production decision.
 
 ## RPM interface preview
 

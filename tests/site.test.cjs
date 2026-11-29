@@ -500,7 +500,12 @@ test("public content contains the current role without old metrics or phone link
   const selectedWork = html.match(/<section id="impact"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(selectedWork, /AI-assisted endpoint telemetry/);
   assert.match(selectedWork, /Tines stories that connect Entra risk data sources/);
-  assert.match(currentRole, /HackerOne submissions, assess risk/);
+  assert.match(currentRole, /bug bounty submissions, assess risk/);
+  assert.match(selectedWork, /<strong>Bug Bounty Programs<\/strong>/);
+  const workPage = fs.readFileSync(path.join(root, "work.html"), "utf8");
+  assert.match(workPage, /primary contact for bug bounty programs/);
+  assert.match(workPage, /bug bounty report validation with a fictional report walkthrough/);
+  assert.doesNotMatch(html + workPage, /hackerone|bugcrowd/i);
   assert.match(html, /Hours to <span>minutes\./);
   assert.match(html, /Observed in some cases/);
   assert.match(html, /AI-assisted endpoint telemetry/);
@@ -634,4 +639,34 @@ test("text colors meet AA contrast in both themes", () => {
     ["edf0e8","101819"], ["a8b5b1","1d292a"], ["10291b","b9edc8"], ["ff9d95","3a2425"],
     ["192b27","f3f3ea"], ["58665f","e8ede3"], ["fffef7","286844"], ["a52f2b","f9e5df"]
   ]) assert.ok(contrast(fg,bg) >= 4.5, fg + " on " + bg);
+});
+
+test("mint editorial homepage leads with the résumé, portrait, and visible lab evidence", () => {
+  const hero = html.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(hero, /<h1[^>]*>Samuel<br[^>]*\/> Regelbrugge/);
+  assert.match(hero, /href="content\/SRegelbruggeResume\.pdf" class="button primary hero-resume"/);
+  assert.match(hero, /class="hero-portrait"/);
+  assert.match(html, /aria-label="Explore by specialty"/);
+  const practice = html.match(/<section class="section practice-section"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const disclosure = practice.match(/<details class="evidence-disclosure">([\s\S]*?)<\/details>/)[1];
+  assert.match(disclosure, /<summary><span>What would you check next\?<\/span>/);
+  assert.match(practice, /Synthetic case · DEMO-001/);
+  assert.match(practice, /href="#lab-endpoint"/);
+  assert.match(practice, /href="field-lab\.html"/);
+  assert.doesNotMatch(disclosure, /<time/);
+  const previewTimes = [...practice.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]);
+  assert.deepEqual(previewTimes, cases.endpoint.evidence.slice(0, 2).map(item => item.data.slice(0, 8)));
+  const styles = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(styles, /--accent:\s*#b9edc8/);
+  assert.match(styles, /prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.evidence-disclosure\[open\] \.evidence-reveal/);
+});
+
+test("career timeline highlights one current role and preserves chronological dates", () => {
+  const career = html.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.equal((career.match(/class="timeline-card"/g) || []).length, 3);
+  assert.equal((career.match(/class="career-now">Current role</g) || []).length, 1);
+  assert.deepEqual([...career.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]),
+    ["2025-07", "2024-06", "2024-11", "2023-05", "2024-05"]);
+  assert.match(career, /Joined Equity Residential in July 2025; continued in the role/);
+  assert.match(career, /href="content\/SRegelbruggeResume\.pdf"/);
 });
