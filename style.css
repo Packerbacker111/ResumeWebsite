@@ -625,12 +625,23 @@ body.command-open { overflow: hidden; }
 .portfolio-home .career-heading h2 { font-size: clamp(2.35rem,5.5vw,4.7rem); margin: 7px 0 1px; line-height: 1; }
 .career-heading .text-link { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
 .portfolio-home .timeline-item {
+  --milestone-top: 18px;
   display: grid; grid-template-columns: minmax(7.1rem,.21fr) minmax(0,1fr);
   align-items: start; gap: 13px clamp(14px,3vw,38px); padding: 0 0 22px 23px;
+  border: 0;
 }
-.portfolio-home .timeline-item:last-child { padding-bottom: 0; border-color: transparent; }
+.portfolio-home .timeline-item:last-child { padding-bottom: 0; }
+.portfolio-home .timeline-item:not(:last-child)::after {
+  content: ""; position: absolute; top: calc(var(--milestone-top) + 5px); left: 0;
+  inline-size: 2px; block-size: 100%;
+  background: color-mix(in srgb,var(--accent) 26%,var(--line));
+}
+.portfolio-home .timeline-item.current-role::after {
+  background: linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 26%,var(--line)) 62%);
+}
 .portfolio-home .timeline-item::before {
-  top: 18px; left: -5px; width: 9px; height: 9px; border: 1px solid var(--muted); background: var(--bg);
+  top: var(--milestone-top); left: -4px; width: 10px; height: 10px; z-index: 1;
+  border: 1px solid var(--muted); background: var(--bg);
 }
 .portfolio-home .timeline-item.current-role::before {
   background: var(--accent); border-color: var(--accent);
@@ -657,9 +668,24 @@ body.command-open { overflow: hidden; }
 .timeline-card .role-title { font-weight: 600; }
 .timeline-card .merger-note { border: 0; border-left: 2px solid var(--line); padding-block: 3px; }
 .timeline-card ul { max-width: 79ch; }
+.career-outcome {
+  display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 13px;
+  align-items: baseline; margin-block: 16px 0; max-width: 74ch;
+  padding: 8px 0 8px 12px; border-inline-start: 2px solid var(--line);
+  color: var(--text); font-size: var(--type-copy); line-height: 1.55;
+}
+.career-outcome-label {
+  color: var(--muted); font: 500 var(--type-label)/1.6 var(--mono);
+  text-transform: uppercase; letter-spacing: .065em;
+}
+.current-role .career-outcome {
+  padding: 11px 13px; border-color: var(--accent);
+  background: color-mix(in srgb,var(--accent) 7%,var(--surface));
+}
+.current-role .career-outcome-label { color: var(--accent); }
 @media (max-width: 580px) {
-  .portfolio-home .timeline-item { grid-template-columns: minmax(0,1fr); gap: 9px; padding-left: 16px; }
-  .portfolio-home .timeline-item::before { top: 10px; }
+  .portfolio-home .timeline-item { --milestone-top: 10px; grid-template-columns: minmax(0,1fr); gap: 9px; padding-left: 16px; }
+  .career-outcome { grid-template-columns: minmax(0,1fr); }
   .portfolio-home .timeline-date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
 }
 @media print {
