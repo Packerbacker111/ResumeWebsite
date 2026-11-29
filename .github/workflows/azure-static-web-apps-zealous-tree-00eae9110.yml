@@ -53,6 +53,17 @@ jobs:
           cp public/og.png _site/public/
           cp public/rpm-preview.html public/rpm-preview.css public/rpm-preview.js public/rpm-tour.js _site/public/
           cp .well-known/discord _site/.well-known/
+      - name: Keep preview pages out of search
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          path = Path("_site/staticwebapp.config.json")
+          config = json.loads(path.read_text())
+          config["globalHeaders"]["X-Robots-Tag"] = "noindex, nofollow"
+          path.write_text(json.dumps(config, indent=2) + "\n")
+          PYTHON
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1

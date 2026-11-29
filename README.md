@@ -88,6 +88,21 @@ python tools/optimize_portrait.py --check
 
 Deployment regenerates the variants and excludes the full-size original from the published site. `images/portrait/manifest.json` records the source fingerprint and generated file sizes and hashes.
 
+## Editorial homepage
+
+The first screen leads with the analyst’s role and résumé, followed by a single
+Response Lab artifact. The excerpt uses the existing fictional endpoint
+case’s process and network timestamps. It is not employer telemetry and does
+not suggest an investigation verdict. The evidence disclosure works without
+JavaScript; the reveal is an enhancement and does not run under reduced
+motion. The full Response Lab and Field Lab are separate destinations.
+
+Open a same-repository draft PR against `master` to request an Azure
+Static Web Apps review environment. The PR build marks the staged content
+`noindex`; the production build is unchanged. Preview URLs are not private,
+so use only information already intended for the public portfolio. Closing
+the PR removes the preview. Merging is a separate production decision.
+
 ## RPM interface preview
 
 `public/rpm-preview.html` illustrates RPM’s Windows password-health and credential-detail views with fictional entries. Its colors, logo, labels, and checks are based on the RPM repository’s `BRAND.md`, `PasswordHealthView.xaml`, and `CredentialDetailView.xaml`. It is a browser illustration of those layouts, not a native-app screenshot or a working vault.

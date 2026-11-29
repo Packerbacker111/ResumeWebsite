@@ -52,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261127-ux1" />
+    <link rel="stylesheet" href="style.css?v=20261129-editorial1" />
     <link rel="stylesheet" href="response-lab.css?v=20261127-ux1" />
 
     <link rel="icon" href="favicon.ico" />
@@ -61,7 +61,7 @@
     <script src="lab-model.js?v=20261126-r1" defer></script>
     <script src="response-lab.js?v=20261127-ux1" defer></script>
   </head>
-  <body id="top">
+  <body id="top" class="portfolio-editorial portfolio-home">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="site-nav" aria-label="Primary navigation">
@@ -79,7 +79,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="blog/">Blog</a></li>
-          <li><a class="nav-contact" href="mailto:samuel@regelbrugge.net">Let’s talk <span aria-hidden="true">↗</span></a></li>
+          <li><a class="nav-contact" href="mailto:samuel@regelbrugge.net">Let’s talk <svg class="folio-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></a></li>
           <li><button id="commandToggle" class="command-toggle" type="button" aria-haspopup="dialog" aria-controls="commandPalette" hidden>Quick jump</button></li>
           <li><button id="themeToggle" type="button" class="icon-button" aria-label="Use light theme" hidden><span aria-hidden="true">☀</span></button></li>
         </ul>
@@ -89,26 +89,41 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">Cybersecurity analyst · Chicagoland</p>
-          <h1 id="hero-title">Calm in the<br /><span>critical</span> moments.</h1>
-          <p class="hero-summary">I’m Samuel Regelbrugge. I investigate security incidents and build tools that help analysts get to the evidence faster.</p>
+          <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> Cybersecurity analyst · Chicagoland</p>
+          <h1 id="hero-title">Samuel<br class="hero-name-break" /> Regelbrugge<span>.</span></h1>
+          <p class="hero-summary">I investigate security incidents and build tools that get analysts to the evidence faster.</p>
           <div class="hero-actions">
-            <a href="#impact" class="button primary">Explore my work</a>
-            <a href="content/SRegelbruggeResume.pdf" class="text-link hero-resume" target="_blank" rel="noopener">Résumé <span class="sr-only">(PDF, opens in a new tab)</span></a>
+            <a href="content/SRegelbruggeResume.pdf" class="button primary hero-resume" target="_blank" rel="noopener">View résumé (PDF)<span class="sr-only">, opens in a new tab</span><svg class="folio-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></a>
+            <a href="#impact" class="text-link hero-work">Selected work <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-person">
-            <picture><source type="image/webp" srcset="images/portrait/portrait-96.webp 96w, images/portrait/portrait-192.webp 192w" sizes="44px" /><img src="images/portrait/portrait-192.jpg" alt="Samuel Regelbrugge" width="44" height="44" decoding="async" /></picture>
+            <picture><source type="image/webp" srcset="images/portrait/portrait-96.webp 96w, images/portrait/portrait-192.webp 192w" sizes="44px" /><img src="images/portrait/portrait-192.jpg" alt="" width="44" height="44" decoding="async" /></picture>
             <div><strong>Vivmark Residential</strong><p>Formerly Equity Residential</p></div>
           </div>
         </div>
-        <article class="hero-case" aria-labelledby="hero-case-title">
-          <p class="eyebrow">Endpoint investigations</p>
-          <h2 id="hero-case-title">Hours to <span>minutes.</span></h2>
-          <p class="hero-case-description">I connected several endpoint data sources so analysts could review the evidence in one place.</p>
-          <div class="hero-case-footer">
-            <p>Observed in some cases</p>
-            <a class="text-link" href="work.html#endpoint-telemetry">Endpoint case study</a>
+        <article class="hero-case evidence-card" aria-labelledby="hero-case-title">
+          <header class="evidence-mast">
+            <p>Response Lab</p><span>Synthetic case · DEMO-001</span>
+          </header>
+          <div class="evidence-body">
+            <p class="evidence-kicker">One alert. Three seconds.</p>
+            <h2 id="hero-case-title">An Office document started PowerShell.</h2>
+            <p class="hero-case-description">The alert is a starting point. Check whether the process and network evidence tell the same story.</p>
+            <details class="evidence-disclosure">
+              <summary><span>Reveal the evidence</span><span class="evidence-toggle" aria-hidden="true"></span></summary>
+              <div class="evidence-reveal">
+                <ol class="evidence-trace" aria-label="Synthetic endpoint timeline" role="list">
+                  <li><time datetime="09:41:03">09:41:03</time><div><strong>WINWORD.EXE launches PowerShell</strong><span>Process lineage</span></div></li>
+                  <li><time datetime="09:41:06">09:41:06</time><div><strong>PowerShell makes an outbound connection</strong><span>Network capture</span></div></li>
+                </ol>
+                <p>This excerpt comes from the fictional endpoint case. No employer or customer telemetry is shown.</p>
+              </div>
+            </details>
           </div>
+          <footer class="evidence-footer">
+            <a class="text-link" href="#lab-endpoint">Investigate this case <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="field-lab.html">Explore Field Lab <svg class="folio-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></a>
+          </footer>
         </article>
       </section>
 
@@ -116,8 +131,10 @@
         <div class="section-heading"><h2 id="impact-title">Selected work</h2></div>
         <article class="endpoint-feature" aria-labelledby="endpoint-feature-title">
           <div class="endpoint-copy">
-            <h3 id="endpoint-feature-title">AI-assisted endpoint telemetry.</h3>
+            <p class="eyebrow">AI-assisted endpoint telemetry</p>
+            <h3 id="endpoint-feature-title">Hours to <span>minutes.</span></h3>
             <p class="project-description">I connected an enterprise AI assistant to a written investigation playbook and APIs across multiple telemetry sources. Analysts ask for context, then assess the evidence.</p>
+            <p class="endpoint-scope">Observed in some cases; not a benchmark.</p>
             <a class="text-link case-link" href="work.html#endpoint-telemetry">See how the evidence comes together</a>
           </div>
           <figure class="telemetry-map">
