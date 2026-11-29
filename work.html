@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Selected work from Samuel Regelbrugge: endpoint telemetry, Microsoft Entra automation, and HackerOne vulnerability validation with a fictional report walkthrough." />
+    <meta name="description" content="Selected work from Samuel Regelbrugge: endpoint telemetry, Microsoft Entra automation, and bug bounty report validation with a fictional report walkthrough." />
     <title>Selected Work | Samuel Regelbrugge</title>
     <link rel="canonical" href="https://samuel.regelbrugge.net/work.html" />
     <link rel="icon" href="favicon.ico" />
@@ -69,12 +69,12 @@
         <div class="automation-result" aria-live="polite" aria-atomic="true"><h4 id="automation-status">Context first. Action second.</h4><p id="automation-copy">Choose a scenario and run the workflow to follow its evidence trail.</p></div>
       </section>
       <article id="vulnerability-validation" class="story-case" aria-labelledby="validation-title">
-        <div class="story-case-heading"><p class="eyebrow">03 / Vulnerability validation</p><h2 id="validation-title">From researcher report to actionable finding.</h2><p>As the primary HackerOne bug bounty contact, I validate submissions, assess risk, and coordinate remediation with internal stakeholders. The work brings together technical evidence, researcher communication, and the context needed to prioritize a response.</p></div>
-        <div class="story-facts"><div><span>Responsibility</span><strong>Primary HackerOne contact</strong></div><div><span>Contribution</span><strong>Validation + risk assessment</strong></div><div><span>Coordination</span><strong>Researchers + internal teams</strong></div></div>
+        <div class="story-case-heading"><p class="eyebrow">03 / Vulnerability validation</p><h2 id="validation-title">From researcher report to actionable finding.</h2><p>As the primary contact for bug bounty programs, I validate submissions, assess risk, and coordinate remediation with internal stakeholders. The work brings together technical evidence, researcher communication, and the context needed to prioritize a response.</p></div>
+        <div class="story-facts"><div><span>Responsibility</span><strong>Primary bug bounty contact</strong></div><div><span>Contribution</span><strong>Validation + risk assessment</strong></div><div><span>Coordination</span><strong>Researchers + internal teams</strong></div></div>
         <div class="story-columns"><section><h3>My role</h3><p>Validate what a report demonstrates, assess the security risk, and coordinate remediation. Clear communication helps translate a researcher’s submission into an issue internal stakeholders can understand and act on.</p></section><section><h3>What the example demonstrates</h3><p>The walkthrough below illustrates how I would approach a report: establish reproducibility, distinguish observed impact from assumptions, and define what a fix needs to address.</p></section></div>
         <section class="validation-example" aria-labelledby="example-title">
           <p class="eyebrow">Fictional report / Illustrative approach</p><h3 id="example-title">Can one account read another account’s export?</h3>
-          <p class="example-disclaimer">This invented scenario uses two test accounts and dummy data. It does not describe an employer incident, a real HackerOne submission, or a measured outcome.</p>
+          <p class="example-disclaimer">This invented scenario uses two test accounts and dummy data. It does not describe an employer incident, a real bug bounty submission, or a measured outcome.</p>
           <ol class="validation-steps">
             <li><h4>01 / Establish what is reproducible</h4><p>A researcher reports that changing an export identifier returns another account’s file. Create an export as test account A, then request it from test account B. Confirm the accounts have no intended sharing relationship.</p></li>
             <li><h4>02 / Assess the demonstrated impact</h4><p>If B receives A’s dummy file, that demonstrates an authorization failure. Record the endpoint, account permissions, and exposed fields. Identifier predictability and exposure across organizations remain separate questions until tested.</p></li>

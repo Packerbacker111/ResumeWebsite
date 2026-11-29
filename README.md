@@ -9,7 +9,7 @@ My personal portfolio, bringing together security operations, offensive testing,
 ## What’s inside
 
 - **Selected work.** The homepage leads with the observed endpoint investigation result and links to case studies on endpoint telemetry, Microsoft Entra automation, and vulnerability validation.
-- **Project stories.** The endpoint case includes an illustrative evidence walkthrough. The other stories cover Entra routing, HackerOne validation, and RPM’s development and interface preview.
+- **Project stories.** The endpoint case includes an illustrative evidence walkthrough. The other stories cover Entra routing, bug bounty report validation, and RPM’s development and interface preview.
 - **Professional background:** work history, education, certifications, cybersecurity competitions, and a downloadable résumé.
 - **Interactive design.** Light and dark themes, a Response Lab built for desktop and mobile, and a searchable quick-jump palette. Open Quick jump from the navigation with a click, tap, or Tab then Enter.
 - **Shareable lab cases.** Open the endpoint, sign-in, and mailbox investigations from the homepage with `#lab-endpoint`, `#lab-identity`, and `#lab-mailbox`.

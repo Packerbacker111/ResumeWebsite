@@ -500,7 +500,12 @@ test("public content contains the current role without old metrics or phone link
   const selectedWork = html.match(/<section id="impact"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(selectedWork, /AI-assisted endpoint telemetry/);
   assert.match(selectedWork, /Tines stories that connect Entra risk data sources/);
-  assert.match(currentRole, /HackerOne submissions, assess risk/);
+  assert.match(currentRole, /bug bounty submissions, assess risk/);
+  assert.match(selectedWork, /<strong>Bug Bounty Programs<\/strong>/);
+  const workPage = fs.readFileSync(path.join(root, "work.html"), "utf8");
+  assert.match(workPage, /primary contact for bug bounty programs/);
+  assert.match(workPage, /bug bounty report validation with a fictional report walkthrough/);
+  assert.doesNotMatch(html + workPage, /hackerone|bugcrowd/i);
   assert.match(html, /Hours to <span>minutes\./);
   assert.match(html, /Observed in some cases/);
   assert.match(html, /AI-assisted endpoint telemetry/);
