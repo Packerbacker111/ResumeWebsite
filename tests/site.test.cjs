@@ -636,17 +636,22 @@ test("text colors meet AA contrast in both themes", () => {
   ]) assert.ok(contrast(fg,bg) >= 4.5, fg + " on " + bg);
 });
 
-test("editorial homepage gives the résumé priority and discloses real lab fixture evidence", () => {
+test("mint editorial homepage leads with the résumé, portrait, and visible lab evidence", () => {
   const hero = html.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(hero, /<h1[^>]*>Samuel<br[^>]*\/> Regelbrugge/);
   assert.match(hero, /href="content\/SRegelbruggeResume\.pdf" class="button primary hero-resume"/);
-  const disclosure = hero.match(/<details class="evidence-disclosure">([\s\S]*?)<\/details>/)[1];
-  assert.match(disclosure, /<summary><span>Reveal the evidence<\/span>/);
-  assert.match(hero, /Synthetic case · DEMO-001/);
-  assert.match(hero, /href="#lab-endpoint"/);
-  assert.match(hero, /href="field-lab\.html"/);
-  const previewTimes = [...disclosure.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]);
+  assert.match(hero, /class="hero-portrait"/);
+  assert.match(html, /aria-label="Explore by specialty"/);
+  const practice = html.match(/<section class="section practice-section"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const disclosure = practice.match(/<details class="evidence-disclosure">([\s\S]*?)<\/details>/)[1];
+  assert.match(disclosure, /<summary><span>What would you check next\?<\/span>/);
+  assert.match(practice, /Synthetic case · DEMO-001/);
+  assert.match(practice, /href="#lab-endpoint"/);
+  assert.match(practice, /href="field-lab\.html"/);
+  assert.doesNotMatch(disclosure, /<time/);
+  const previewTimes = [...practice.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]);
   assert.deepEqual(previewTimes, cases.endpoint.evidence.slice(0, 2).map(item => item.data.slice(0, 8)));
   const styles = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(styles, /--accent:\s*#b9edc8/);
   assert.match(styles, /prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.evidence-disclosure\[open\] \.evidence-reveal/);
 });

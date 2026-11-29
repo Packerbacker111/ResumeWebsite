@@ -90,12 +90,13 @@ Deployment regenerates the variants and excludes the full-size original from the
 
 ## Editorial homepage
 
-The first screen leads with the analyst’s role and résumé, followed by a single
-Response Lab artifact. The excerpt uses the existing fictional endpoint
-case’s process and network timestamps. It is not employer telemetry and does
-not suggest an investigation verdict. The evidence disclosure works without
-JavaScript; the reveal is an enhancement and does not run under reduced
-motion. The full Response Lab and Field Lab are separate destinations.
+The home page keeps the mint-on-dark identity, leads with the analyst’s role,
+résumé and portrait, and offers three ways into the case studies. A dedicated
+Response Lab example shows the existing fictional endpoint timeline immediately,
+with an optional note about what to check next. It is not employer telemetry and
+does not suggest a verdict. The note works without JavaScript, and its reveal
+does not run under reduced motion. The full Response Lab and Field Lab remain
+separate destinations.
 
 Open a same-repository draft PR against `master` to request an Azure
 Static Web Apps review environment. The PR build marks the staged content

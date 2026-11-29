@@ -52,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261129-editorial1" />
+    <link rel="stylesheet" href="style.css?v=20261129-mint2" />
     <link rel="stylesheet" href="response-lab.css?v=20261127-ux1" />
 
     <link rel="icon" href="favicon.ico" />
@@ -96,34 +96,40 @@
             <a href="content/SRegelbruggeResume.pdf" class="button primary hero-resume" target="_blank" rel="noopener">View résumé (PDF)<span class="sr-only">, opens in a new tab</span><svg class="folio-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></a>
             <a href="#impact" class="text-link hero-work">Selected work <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-person">
-            <picture><source type="image/webp" srcset="images/portrait/portrait-96.webp 96w, images/portrait/portrait-192.webp 192w" sizes="44px" /><img src="images/portrait/portrait-192.jpg" alt="" width="44" height="44" decoding="async" /></picture>
-            <div><strong>Vivmark Residential</strong><p>Formerly Equity Residential</p></div>
-          </div>
+        </div>
+        <figure class="hero-portrait">
+          <picture><source type="image/webp" srcset="images/portrait/portrait-360.webp 360w, images/portrait/portrait-720.webp 720w, images/portrait/portrait-1080.webp 1080w" sizes="(max-width: 540px) calc(100vw - 36px), (max-width: 760px) 340px, (max-width: 1100px) 34vw, 400px" /><img src="images/portrait/portrait-720.jpg" alt="Samuel wearing his Indiana Tech Cyber Warriors team polo" width="720" height="720" fetchpriority="high" decoding="async" /></picture>
+          <figcaption><strong>Cybersecurity Analyst at Vivmark Residential</strong><span>Formerly Equity Residential</span></figcaption>
+        </figure>
+      </section>
+
+      <nav class="portfolio-routes" aria-label="Explore by specialty">
+        <a href="work.html#endpoint-telemetry"><span>01</span><strong>Incident response</strong><span class="route-description">Connect signals to evidence.</span><span class="route-arrow" aria-hidden="true">→</span></a>
+        <a href="work.html#vulnerability-validation"><span>02</span><strong>Application security</strong><span class="route-description">Validate findings and impact.</span><span class="route-arrow" aria-hidden="true">→</span></a>
+        <a href="work.html#entra-workflow"><span>03</span><strong>Security automation</strong><span class="route-description">Remove the repetitive steps.</span><span class="route-arrow" aria-hidden="true">→</span></a>
+      </nav>
+
+      <section class="section practice-section" aria-labelledby="practice-title">
+        <div class="practice-intro">
+          <p class="eyebrow">Interactive portfolio</p>
+          <h2 id="practice-title">Follow the evidence.</h2>
+          <p>See how I think through an alert. This excerpt comes from a playable Response Lab case, with fictional data and no employer telemetry.</p>
+          <a class="text-link" href="field-lab.html">Explore Field Lab <span aria-hidden="true">→</span></a>
         </div>
         <article class="hero-case evidence-card" aria-labelledby="hero-case-title">
-          <header class="evidence-mast">
-            <p>Response Lab</p><span>Synthetic case · DEMO-001</span>
-          </header>
+          <header class="evidence-mast"><p>Response Lab</p><span>Synthetic case · DEMO-001</span></header>
           <div class="evidence-body">
-            <p class="evidence-kicker">One alert. Three seconds.</p>
-            <h2 id="hero-case-title">An Office document started PowerShell.</h2>
-            <p class="hero-case-description">The alert is a starting point. Check whether the process and network evidence tell the same story.</p>
+            <h3 id="hero-case-title">An Office document started PowerShell.</h3>
+            <ol class="evidence-trace" aria-label="Synthetic endpoint timeline" role="list">
+              <li><time datetime="09:41:03">09:41:03</time><div><strong>WINWORD.EXE launches PowerShell</strong><span>Process lineage</span></div></li>
+              <li><time datetime="09:41:06">09:41:06</time><div><strong>PowerShell makes an outbound connection</strong><span>Network capture</span></div></li>
+            </ol>
             <details class="evidence-disclosure">
-              <summary><span>Reveal the evidence</span><span class="evidence-toggle" aria-hidden="true"></span></summary>
-              <div class="evidence-reveal">
-                <ol class="evidence-trace" aria-label="Synthetic endpoint timeline" role="list">
-                  <li><time datetime="09:41:03">09:41:03</time><div><strong>WINWORD.EXE launches PowerShell</strong><span>Process lineage</span></div></li>
-                  <li><time datetime="09:41:06">09:41:06</time><div><strong>PowerShell makes an outbound connection</strong><span>Network capture</span></div></li>
-                </ol>
-                <p>This excerpt comes from the fictional endpoint case. No employer or customer telemetry is shown.</p>
-              </div>
+              <summary><span>What would you check next?</span><span class="evidence-toggle" aria-hidden="true"></span></summary>
+              <div class="evidence-reveal"><p>Check whether the parent process and outbound connection line up, then look for a matching change record. Neither event on its own tells you what to do.</p></div>
             </details>
           </div>
-          <footer class="evidence-footer">
-            <a class="text-link" href="#lab-endpoint">Investigate this case <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="field-lab.html">Explore Field Lab <svg class="folio-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></a>
-          </footer>
+          <footer class="evidence-footer"><a class="text-link" href="#lab-endpoint">Investigate this case <span aria-hidden="true">→</span></a></footer>
         </article>
       </section>
 
@@ -208,7 +214,7 @@
       </section>
 
       <section id="about" class="section about-section" aria-labelledby="about-title">
-        <div class="about-photo"><picture><source type="image/webp" srcset="images/portrait/portrait-360.webp 360w, images/portrait/portrait-720.webp 720w, images/portrait/portrait-1080.webp 1080w" sizes="(max-width: 420px) calc(100vw - 36px), (max-width: 760px) 360px, (max-width: 1000px) 40vw, 480px" /><img src="images/portrait/portrait-720.jpg" alt="Samuel wearing his Indiana Tech Cyber Warriors team polo" width="720" height="720" loading="lazy" decoding="async" /></picture><span class="photo-caption">Samuel Regelbrugge / Chicagoland</span></div>
+        <div class="about-index" aria-hidden="true"><span>About</span><p>From competition to incident response.</p></div>
         <div class="about-copy">
           <h2 id="about-title">Operations, testing,<br />and competition.</h2>
           <p>Collegiate cyber defense competitions gave me hands-on experience with Unix systems. At RSM, I helped test networks and APIs and evaluated the security of large language models. Today, I bring that testing experience to incident response and automation.</p>
