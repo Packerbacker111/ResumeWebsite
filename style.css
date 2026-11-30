@@ -616,18 +616,26 @@ body.command-open { overflow: hidden; }
 }
 
 /* Career timeline: a shared date rail, with the current role as the focal point. */
-.portfolio-home .experience-section { display: block; }
+.portfolio-home .experience-section {
+  --career-space-1: .25rem;
+  --career-space-2: .5rem;
+  --career-space-3: 1rem;
+  --career-card-inset: clamp(var(--career-space-3),3vw,2rem);
+  --career-role-gap: clamp(1.25rem,3vw,2rem);
+  --career-heading-gap: clamp(1.5rem,4vw,2.5rem);
+  display: block;
+}
 .portfolio-home .career-heading {
   position: static; max-width: none; display: flex; align-items: end;
-  justify-content: space-between; flex-wrap: wrap; gap: 4px 20px;
-  margin-bottom: clamp(22px,4vw,42px); padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  justify-content: space-between; flex-wrap: wrap; gap: var(--career-space-1) var(--career-space-3);
+  margin-bottom: var(--career-heading-gap); padding-bottom: var(--career-space-3); border-bottom: 1px solid var(--line);
 }
 .portfolio-home .career-heading h2 { font-size: clamp(2.35rem,5.5vw,4.7rem); margin: 7px 0 1px; line-height: 1; }
 .career-heading .text-link { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
 .portfolio-home .timeline-item {
   --milestone-top: 18px;
   display: grid; grid-template-columns: minmax(7.1rem,.21fr) minmax(0,1fr);
-  align-items: start; gap: 13px clamp(14px,3vw,38px); padding: 0 0 22px 23px;
+  align-items: start; gap: var(--career-space-3) var(--career-role-gap); padding: 0 0 var(--career-role-gap) 1.5rem;
   border: 0;
 }
 .portfolio-home .timeline-item:last-child { padding-bottom: 0; }
@@ -647,11 +655,11 @@ body.command-open { overflow: hidden; }
   background: var(--accent); border-color: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb,var(--accent) 17%,var(--bg));
 }
-.portfolio-home .timeline-date { display: grid; gap: 3px; margin: 13px 0 0; line-height: 1.45; }
+.portfolio-home .timeline-date { display: grid; gap: var(--career-space-1); margin: .8125rem 0 0; line-height: 1.45; }
 .career-year { color: var(--text); font: 600 clamp(1.17rem,2.4vw,1.9rem)/1 var(--display); letter-spacing: -.04em; }
 .current-role .career-year { color: var(--accent); }
 .timeline-card {
-  min-width: 0; padding: clamp(18px,3vw,31px); border: 1px solid var(--line);
+  min-width: 0; padding: var(--career-card-inset); border: 1px solid var(--line);
   border-radius: 4px; background: var(--surface);
 }
 .current-role .timeline-card {
@@ -659,19 +667,22 @@ body.command-open { overflow: hidden; }
   background: linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 56%);
 }
 .career-now {
-  display: inline-block; margin-bottom: 10px; padding: .16rem .53rem;
+  display: inline-block; margin-bottom: var(--career-space-2); padding: .16rem .53rem;
   color: var(--accent); border: 1px solid color-mix(in srgb,var(--accent) 52%,var(--surface));
   font: .71rem/1.5 var(--mono); border-radius: 3px;
 }
 .timeline-card h3 { font-size: clamp(1.35rem,2.7vw,2.15rem); }
 .current-role .timeline-card h3 { font-size: clamp(1.6rem,3.5vw,2.65rem); }
 .timeline-card .role-title { font-weight: 600; }
-.timeline-card .merger-note { border: 0; border-left: 2px solid var(--line); padding-block: 3px; }
-.timeline-card ul { max-width: 79ch; }
+.timeline-card .merger-note { border: 0; border-left: 2px solid var(--line); padding: var(--career-space-1) var(--career-space-3); }
+.timeline-card :is(.merger-note,.company-transition,.career-outcome,ul) { margin-block: var(--career-space-3) 0; }
+.timeline-card ul { max-width: 79ch; padding-inline-start: var(--career-space-3); }
+.timeline-card li { margin-block-end: var(--career-space-2); }
+.timeline-card li:last-child { margin-block-end: 0; }
 .career-outcome {
-  display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 13px;
-  align-items: baseline; margin-block: 16px 0; max-width: 74ch;
-  padding: 8px 0 8px 12px; border-inline-start: 2px solid var(--line);
+  display: grid; grid-template-columns: auto minmax(0,1fr); gap: var(--career-space-1) var(--career-space-3);
+  align-items: baseline; max-width: 74ch;
+  padding: var(--career-space-2) 0 var(--career-space-2) var(--career-space-3); border-inline-start: 2px solid var(--line);
   color: var(--text); font-size: var(--type-copy); line-height: 1.55;
 }
 .career-outcome-label {
@@ -679,14 +690,14 @@ body.command-open { overflow: hidden; }
   text-transform: uppercase; letter-spacing: .065em;
 }
 .current-role .career-outcome {
-  padding: 11px 13px; border-color: var(--accent);
+  padding: var(--career-space-2) var(--career-space-3); border-color: var(--accent);
   background: color-mix(in srgb,var(--accent) 7%,var(--surface));
 }
 .current-role .career-outcome-label { color: var(--accent); }
 @media (max-width: 580px) {
-  .portfolio-home .timeline-item { --milestone-top: 10px; grid-template-columns: minmax(0,1fr); gap: 9px; padding-left: 16px; }
+  .portfolio-home .timeline-item { --milestone-top: 10px; grid-template-columns: minmax(0,1fr); gap: var(--career-space-2); padding-left: var(--career-space-3); }
   .career-outcome { grid-template-columns: minmax(0,1fr); }
-  .portfolio-home .timeline-date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+  .portfolio-home .timeline-date { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--career-space-2); margin-top: 7px; }
 }
 @media print {
   .portfolio-home .timeline-card { background: transparent; }
