@@ -13,7 +13,7 @@ My personal portfolio, bringing together security operations, offensive testing,
 - **Professional background:** work history, education, certifications, cybersecurity competitions, and a downloadable résumé.
 - **Interactive design.** Light and dark themes, a Response Lab built for desktop and mobile, and a searchable quick-jump palette. Open Quick jump from the navigation with a click, tap, or Tab then Enter.
 - **Shareable lab cases.** Open the endpoint, sign-in, and mailbox investigations from the homepage with `#lab-endpoint`, `#lab-identity`, and `#lab-mailbox`.
-- **Independent projects.** RPM — Real Password Manager, the Trump countdown site, and CCDC red teaming.
+- **Independent projects.** RPM — Real Password Manager and CCDC red teaming.
 - **Experiments.** The Field Lab and the server-backed cookie challenge are linked under Independent projects.
 - **Blog:** static notes, with a LinkedIn archive importer that creates drafts for review.
 - **Accessibility.** Keyboard navigation, reduced-motion support, and core portfolio content available without JavaScript.
