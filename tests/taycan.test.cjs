@@ -37,3 +37,12 @@ test("only a fresh active used listing replaces the Taycan build price", async (
   }
   assert.equal((await render(null, true)).href, data.newBuild.source);
 });
+
+test("Misc. alternates mint and amber and gives the linked Taycan price its own disclosure", () => {
+  const page = read("index.html");
+  const rows = [...page.matchAll(/<section class="(misc-entry[^"]*)"[^>]*>\s*<p class="misc-index" aria-hidden="true">(\d{2}) \/<\/p>/g)];
+  assert.deepEqual(rows.map(([,cls, number]) => [number, cls.includes("misc-entry--amber")]),
+    [["01",false],["02",true],["03",false],["04",true]]);
+  assert.match(page, /id="taycan-price"[^>]*>\$134,970<\/a>\s*<details[^>]*>\s*<summary>/);
+  assert.match(page, /A yellow Porsche Taycan.*lowest verified used listing/);
+});

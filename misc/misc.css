@@ -34,9 +34,10 @@
   .misc-bar {font-size: .75rem}
 }
 
-.misc-pookie .misc-value, .misc-pookie .misc-reveal::before {color: var(--amber)}
+.misc-entry--amber :is(.misc-index, .misc-value), .misc-entry--amber .misc-reveal::before {color: var(--amber)}
 
-.misc-taycan .misc-price {grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--amber); text-decoration: none}
+.misc-taycan-copy {display: grid; justify-items: start; gap: .25rem}
+.misc-taycan .misc-price {display: inline-flex; align-items: center; min-height: 44px; text-decoration: none}
 .misc-taycan .misc-price:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .13em}
 
 .misc-isk-chart {margin: .9rem 0 0; padding: .65rem .8rem .25rem; border: 1px solid var(--line); border-radius: .5rem; color: var(--accent); max-width: 24rem}
