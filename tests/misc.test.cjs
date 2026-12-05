@@ -65,3 +65,31 @@ test("Pookie uses the latest final game in season and career totals in the offse
   assert.match(page, /Pookie<\/span>\s*<span class="misc-value"/);
   assert.match(page, /<\/summary>\s*<div class="misc-detail">\s*<p id="pookie-context">Jordan Love/);
 });
+
+test("Last.fm requests one week's top artist and exposes only name and count, never profile or key", async () => {
+  const {loadTopArtist} = require("../api/lastfm-stats");
+  assert.equal(await loadTopArtist({username:"sample",fetcher:async()=>assert.fail("unconfigured fetch")}),null);
+  const key="a".repeat(32);
+  const result=await loadTopArtist({username:"sample",key,fetcher:async(url,options)=>{
+    assert.equal(url.origin,"https://ws.audioscrobbler.com");
+    assert.equal(url.searchParams.get("period"),"7day");
+    assert.equal(url.searchParams.get("limit"),"1");
+    assert.equal(options.redirect,"error");
+    return {ok:true,json:async()=>({topartists:{artist:[{name:"A Test Artist",playcount:"9",url:"https://example.com/user"}]}})};
+  }});
+  assert.deepEqual(result,{artist:"A Test Artist",plays:9});
+  assert.deepEqual(await loadTopArtist({username:"sample",key,fetcher:async()=>({ok:true,json:async()=>({topartists:{artist:[]}})})}),{artist:null,plays:0});
+});
+
+test("weekly music quietly leaves the handpicked fallback until there is real data", async () => {
+  const {updateMusic} = require("../misc/music");
+  const elements={"misc-weekly":{hidden:true},"misc-album":{hidden:false},"music-weekly-count":{},"music-weekly-context":{}};
+  const doc={getElementById:(id)=>elements[id]};
+  await updateMusic(doc,async()=>({ok:true,status:204}));
+  assert.equal(elements["misc-album"].hidden,false);
+  await updateMusic(doc,async()=>({ok:true,status:200,json:async()=>({artist:"A Test Artist",plays:9})}));
+  assert.equal(elements["misc-album"].hidden,true);
+  assert.equal(elements["misc-weekly"].hidden,false);
+  assert.equal(elements["music-weekly-count"].textContent,"9");
+  assert.match(elements["music-weekly-context"].textContent,/A Test Artist.*past 7 days/);
+});
