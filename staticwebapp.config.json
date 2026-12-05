@@ -2,6 +2,23 @@
   "platform": { "apiRuntime": "node:22" },
   "routes": [
     {
+      "route": "/misc",
+      "rewrite": "/misc/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://is1-ssl.mzstatic.com; connect-src https://api.frankfurter.dev 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      }
+    },
+    {
+      "route": "/misc/*",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://is1-ssl.mzstatic.com; connect-src https://api.frankfurter.dev 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      }
+    },
+    {
       "route": "/blog/editor.html",
       "allowedRoles": ["blog_editor"],
       "headers": {

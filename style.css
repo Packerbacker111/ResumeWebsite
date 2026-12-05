@@ -205,6 +205,8 @@ a.credential-card:hover, .competition-card:hover { border-color: var(--accent); 
 .contact-actions .primary { width: 100%; }
 .contact-actions .secondary { flex: 1; }
 .site-footer { display: flex; justify-content: space-between; gap: 20px; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 18px; }
+.footer-links a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 /* A quiet atmosphere, with the content kept above the decorative layers. */
