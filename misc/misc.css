@@ -35,3 +35,6 @@
 }
 
 .misc-pookie .misc-value, .misc-pookie .misc-reveal::before {color: var(--amber)}
+
+.misc-taycan .misc-price {grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--amber); text-decoration: none}
+.misc-taycan .misc-price:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .13em}
