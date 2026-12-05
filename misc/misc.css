@@ -38,3 +38,8 @@
 
 .misc-taycan .misc-price {grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--amber); text-decoration: none}
 .misc-taycan .misc-price:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .13em}
+
+.misc-isk-chart {margin: .9rem 0 0; padding: .65rem .8rem .25rem; border: 1px solid var(--line); border-radius: .5rem; color: var(--accent); max-width: 24rem}
+.misc-isk-chart figcaption {color: var(--muted); font: .75rem/1.4 var(--mono)}
+.misc-isk-chart figcaption span {display: block; margin-top: .2rem}
+.misc-isk-chart svg {display: block; width: 100%; height: auto}

@@ -30,7 +30,7 @@
 
     <section class="misc-entry" aria-label="Icelandic króna conversion">
       <p class="misc-index" aria-hidden="true">01 /</p>
-      <details class="misc-isk">
+      <details class="misc-isk" id="isk-details">
         <summary>
           <span class="misc-currency">60.000 ISK</span>
           <span class="misc-value" id="isk-value" aria-live="polite">$473.04</span>
@@ -38,7 +38,11 @@
         </summary>
         <div class="misc-detail">
           <p>Sixty thousand Icelandic krónur, converted to US dollars. The exchange rate is easier to explain than the number.</p>
-          <p><span id="isk-source">Saved rate</span> · <time id="isk-date" datetime="2026-12-04">Dec 4, 2026</time> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB reference rates</a>. Not a quote.</p>
+          <p><span id="isk-source">Saved rate</span> · <time id="isk-date" data-ecb-date="2026-12-04" datetime="2026-12-04">Dec 4, 2026</time> · <a id="isk-link" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB reference rates</a>. Not a quote.</p>
+          <figure class="misc-isk-chart" id="isk-chart" hidden>
+            <figcaption>Last 30 days · ECB reference rates <span id="isk-chart-range"></span></figcaption>
+            <svg viewBox="0 0 320 72" aria-hidden="true" focusable="false"><polyline id="isk-chart-line" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline></svg>
+          </figure>
         </div>
       </details>
     </section>

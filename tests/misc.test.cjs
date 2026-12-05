@@ -17,7 +17,7 @@ test("Misc. is footer-only, not indexed, and part of Azure's public-file package
   assert.equal(routes.find((r) => r.route === "/misc").rewrite, "/misc/index.html");
   for (const route of routes.filter((r) => r.route.startsWith("/misc"))) {
     assert.match(route.headers["X-Robots-Tag"], /noindex/);
-    assert.match(route.headers["Content-Security-Policy"], /connect-src https:\/\/api\.frankfurter\.dev 'self';/);
+    assert.match(route.headers["Content-Security-Policy"], /connect-src https:\/\/api\.frankfurter\.dev https:\/\/api\.coinbase\.com 'self';/);
   }
   assert.match(globalHeaders["Content-Security-Policy"], /connect-src 'none'/);
   assert.match(read("../.github/workflows/azure-static-web-apps-zealous-tree-00eae9110.yml"), /cp -R misc _site\/misc/);
@@ -92,4 +92,28 @@ test("weekly music quietly leaves the handpicked fallback until there is real da
   assert.equal(elements["misc-weekly"].hidden,false);
   assert.equal(elements["music-weekly-count"].textContent,"9");
   assert.match(elements["music-weekly-context"].textContent,/A Test Artist.*past 7 days/);
+});
+
+test("intraday fallback and chart keep source and precision distinct", async () => {
+  const {updateSpot, dailyPoints, updateChart} = require("../misc/rates.js");
+  const elements = {"isk-value":{},"isk-date":{},"isk-source":{},"isk-link":{},"isk-chart":{hidden:true},"isk-chart-line":{setAttribute(k,v){this[k]=v;}},"isk-chart-range":{}};
+  const doc = {getElementById:(id) => elements[id]};
+  const now = Date.parse("2026-12-05T22:00:00Z");
+  const spot = async (url, options) => {
+    assert.match(url, /^https:\/\/api\.coinbase\.com/);
+    assert.equal(options.credentials, "omit");
+    return {ok:true,json:async()=>({data:{currency:"USD",rates:{ISK:"125"}}})};
+  };
+  assert.equal(await updateSpot(doc, spot, now), true);
+  assert.equal(elements["isk-value"].textContent, "$480.00");
+  assert.match(elements["isk-date"].textContent, /Checked.*22:00 UTC/);
+  assert.equal(await updateSpot(doc, async()=>({ok:true,json:async()=>({data:{currency:"EUR",rates:{ISK:"125"}}})}), now), false);
+  const history=[...rows,...rows.map(row=>({...row, date:"2026-12-01"})),{...rows[0],date:"2026-12-02"}];
+  assert.deepEqual(dailyPoints(history,"2026-11-06","2026-12-05").map(p=>p.date),["2026-12-01","2026-12-04"]);
+  assert.equal(await updateChart(doc,async (url)=> {
+    assert.match(url,/providers=ECB&from=2026-11-06&to=2026-12-05/);
+    return {ok:true,json:async()=>history};
+  },now),true);
+  assert.equal(elements["isk-chart"].hidden,false);
+  assert.match(elements["isk-chart-line"].points,/^4.00,36.00 316.00,36.00$/);
 });
