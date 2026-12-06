@@ -525,17 +525,22 @@ body.command-open { overflow: hidden; }
 .portfolio-home .hero-resume { gap: .65rem; justify-content: flex-start; }
 .hero-work { text-decoration: underline; text-underline-offset: .27em; }
 .folio-arrow { flex: 0 0 auto; vertical-align: -.15em; }
+/* A circular frame trims the white edge of the original without retouching it. */
 .hero-portrait {
-  position: relative; isolation: isolate; margin: 0; width: min(100%,400px); justify-self: end;
-  border: 1px solid var(--line); background: var(--surface);
+  --portrait-inset: clamp(5px, .85vw, 10px);
+  display: grid; gap: 1rem; margin: 0; width: min(100%, 340px); justify-self: end;
 }
-.hero-portrait::before {
-  content: ""; position: absolute; z-index: -1; inset: 8px -9px -9px 8px;
-  border: 1px solid var(--line); background: var(--surface-soft);
+.hero-portrait picture {
+  display: grid; padding: var(--portrait-inset); aspect-ratio: 1;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface);
 }
-.hero-portrait picture { display: block; overflow: hidden; }
-.hero-portrait img { width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; object-position: center 42%; }
-.hero-portrait figcaption { display: grid; padding: .74rem .95rem; gap: .12rem; }
+.hero-portrait img {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  clip-path: circle(47%); transform: scale(1.064);
+}
+.hero-portrait figcaption {
+  display: grid; justify-items: center; gap: .12rem; text-align: center;
+}
 .hero-portrait strong { font-size: .84rem; }
 .hero-portrait figcaption span { color: var(--muted); font-size: .76rem; }
 .portfolio-routes {
@@ -599,8 +604,11 @@ body.command-open { overflow: hidden; }
   .portfolio-home .hero, .portfolio-home .practice-section { grid-template-columns: minmax(0,1fr); gap: 25px; }
   .portfolio-home .hero { padding-block: 32px 26px; }
   .portfolio-home .hero h1 { font-size: clamp(2.5rem,10vw,4.5rem); }
-  .hero-portrait { justify-self: start; width: min(100% - 9px,340px); }
-  .hero-portrait img { aspect-ratio: 1.65; object-position: center 28%; }
+  .hero-portrait {
+    justify-self: start; width: min(100%, 360px);
+    grid-template-columns: clamp(84px, 19vw, 120px) minmax(0, 1fr); align-items: center;
+  }
+  .hero-portrait figcaption { justify-items: start; text-align: left; }
   .portfolio-routes a { min-height: 76px; }
   .route-description { display: none; }
 }
