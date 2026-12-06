@@ -72,6 +72,13 @@ test("page updates with a dated close; failures and stale responses preserve the
   }
 });
 
-test("row 05 preserves the caption, saved close, and click-to-reveal explanation", () => {
-  assert.match(read("index.html"), /05 \/[\s\S]*July 11, 2022[\s\S]*\+350\.49%[\s\S]*Mom told me not to sell\.[\s\S]*Dividends aren’t included\./);
+test("row 05 reveals the purchase date but not the stock", () => {
+  const card = read("index.html").split('<section class="misc-entry" aria-label="Financial Moves">')[1]?.split("</section>")[0];
+  assert.ok(card);
+  assert.match(card, /05 \//);
+  const [summary, details] = card.split("</summary>");
+  assert.match(summary, /Financial Moves[\s\S]*\+350\.49%[\s\S]*Mom told me not to sell\./);
+  assert.doesNotMatch(summary, /July 11, 2022/);
+  assert.match(details, /July 11, 2022[\s\S]*dividends aren’t included/);
+  assert.doesNotMatch(card, /\b(?:TSMC|NYSE)\b|\/quote\/tsm\b/i);
 });
