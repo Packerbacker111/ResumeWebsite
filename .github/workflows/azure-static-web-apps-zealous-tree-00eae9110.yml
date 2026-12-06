@@ -49,7 +49,8 @@ jobs:
           cp .blog-build/*.html blog/editor.html blog/post.html blog/*.js _site/blog/
           cp -R misc _site/misc
           cp -R images _site/images
-          rm _site/images/pfp3.jpg
+          rm _site/images/pfp3.jpg _site/images/pfp_2.jpg _site/images/pfp.ico _site/images/pfp_OLD.ico
+          rm _site/images/portrait/portrait-* _site/images/portrait/manifest.json
           cp content/SRegelbruggeResume.pdf _site/content/
           cp public/og.png _site/public/
           cp public/rpm-preview.html public/rpm-preview.css public/rpm-preview.js public/rpm-tour.js _site/public/

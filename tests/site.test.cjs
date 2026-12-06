@@ -223,7 +223,7 @@ test("RPM illustration assets resolve and clearly identify their example data", 
   assert.match(previewHtml, /name="robots" content="noindex"/);
   assert.doesNotMatch(previewHtml, /\son[a-z]+\s*=|\sstyle\s*=|<style\b|<input\b/i);
   for (const [, url] of previewHtml.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (!/^[a-z]+:/i.test(url)) assert.ok(fs.existsSync(path.resolve(root, "public", url.split("#")[0])), url);
+    if (!/^[a-z]+:/i.test(url)) assert.ok(fs.existsSync(path.resolve(root, "public", url.split(/[?#]/)[0])), url);
   }
   for (const [, reference] of previewHtml.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) {
     assert.ok(ids.includes(reference), reference);
@@ -677,4 +677,17 @@ test("career timeline highlights one current role and preserves chronological da
     ["2025-07", "2024-06", "2024-11", "2023-05", "2024-05"]);
   assert.match(career, /Joined Equity Residential in July 2025; continued in the role/);
   assert.match(career, /href="content\/SRegelbruggeResume\.pdf"/);
+});
+
+test("all pages and generated posts use the current shared headshot icon", () => {
+  const pages = ["index.html", "field-lab.html", "work.html", "rpm.html", "samgpt.html",
+    "public/rpm-preview.html", "cookie-challenge.html", "misc/index.html",
+    "blog/index.html", "blog/editor.html", "blog/post.html", "tools/blog.py"];
+  for (const name of pages) {
+    assert.match(fs.readFileSync(path.join(root, name), "utf8"), /rel="icon" href="[^"]*favicon\.ico\?v=headshot"/, name);
+  }
+  const icon = fs.readFileSync(path.join(root, "favicon.ico"));
+  assert.equal(icon.readUInt16LE(2), 1);
+  const sizes = Array.from({ length: icon.readUInt16LE(4) }, (_, i) => icon[6 + i * 16]);
+  assert.deepEqual(sizes, [16, 32, 48, 64]);
 });
