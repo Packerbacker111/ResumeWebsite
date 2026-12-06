@@ -42,7 +42,7 @@ test("Misc. alternates mint and amber and gives the linked Taycan price its own 
   const page = read("index.html");
   const rows = [...page.matchAll(/<section class="(misc-entry[^"]*)"[^>]*>\s*<p class="misc-index" aria-hidden="true">(\d{2}) \/<\/p>/g)];
   assert.deepEqual(rows.map(([,cls, number]) => [number, cls.includes("misc-entry--amber")]),
-    [["01",false],["02",true],["03",false],["04",true]]);
+    [["01",false],["02",true],["03",false],["04",true],["05",false]]);
   assert.match(page, /id="taycan-price"[^>]*>\$134,970<\/a>\s*<details[^>]*>\s*<summary>/);
   assert.match(page, /A yellow Porsche Taycan.*lowest verified used listing/);
 });
