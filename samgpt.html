@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How Samuel Regelbrugge built a local AI workbench for evidence-first application security review." />
+    <title>SamGPT | Samuel Regelbrugge</title>
+    <link rel="canonical" href="https://samuel.regelbrugge.net/samgpt.html" />
+    <link rel="icon" href="favicon.ico?v=headshot" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261129-mint2" />
+    <link rel="stylesheet" href="samgpt.css?v=1" />
+    <script src="theme.js?v=20260902-r1"></script>
+  </head>
+  <body class="portfolio-editorial">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><nav class="site-nav" aria-label="Primary navigation"><a class="brand" href="index.html#top"><span class="brand-monogram" aria-hidden="true">sr<span>.</span></span><span class="brand-name">Samuel Regelbrugge<span class="brand-subtitle">Security, with perspective.</span></span></a><a class="text-link" href="index.html#tinkering">← Back to projects</a></nav></header>
+    <main id="main" class="story-page">
+      <div class="story-intro">
+        <p class="eyebrow">Independent project / Windows · Ollama</p>
+        <h1>SamGPT.</h1>
+        <p>I built a local AI workbench for application security. It turns a scanner alert and a selected code excerpt into a review that shows the evidence, suggests a fix, and tells the analyst what still needs checking.</p>
+        <a class="button primary" href="#walkthrough">Walk through a finding ↓</a>
+      </div>
+      <section id="walkthrough" class="samgpt-demo" aria-labelledby="walkthrough-title">
+        <div class="samgpt-demo-header">
+          <p class="eyebrow">AppSec Triage / Fictional example</p>
+          <h2 id="walkthrough-title">The scanner flagged a debug message.</h2>
+          <p>This is an interactive illustration, not a live model. Open each step to follow the finding from alert to analyst review.</p>
+        </div>
+        <div class="samgpt-steps">
+          <details open>
+            <summary><span class="samgpt-step-index" aria-hidden="true">01</span><span>Scanner finding</span></summary>
+            <div class="samgpt-step-body"><p>A diagnostic log may contain a private request value. The scanner points to <code>request-diagnostics.js:42</code>.</p></div>
+          </details>
+          <details>
+            <summary><span class="samgpt-step-index" aria-hidden="true">02</span><span>Evidence in the submitted excerpt</span></summary>
+            <div class="samgpt-step-body"><blockquote><code>logger.debug(requestDetails);</code><cite>request-diagnostics.js:42</cite></blockquote><p>The excerpt shows what is passed to the logger. It doesn’t show how those details are assembled, or which log levels are enabled outside development.</p></div>
+          </details>
+          <details>
+            <summary><span class="samgpt-step-index" aria-hidden="true">03</span><span>Suggested fix and analyst review</span></summary>
+            <div class="samgpt-step-body"><p class="samgpt-verdict">Verdict: Needs more evidence</p><p>Log only explicitly approved fields, such as an event type and a request ID. Before closing the finding, confirm what the original value contains and where logs are retained.</p></div>
+          </details>
+        </div>
+      </section>
+      <div class="story-columns samgpt-notes">
+        <section><p class="eyebrow">Evidence and control</p><h2>The model proposes. The analyst decides.</h2><p>AppSec Triage uses the finding and code the analyst supplies. SamGPT checks references against that input and displays quotes drawn from the submitted evidence. A valid citation is not proof that the model reached the right conclusion.</p></section>
+        <section><p class="eyebrow">Beyond triage</p><h2>Separate tools for different jobs.</h2><p>Code shows a diff before you apply an edit. Web Research shows the queries sent to a search provider and the sources returned. Inference stays on the workstation, and the runtime view shows context usage and GPU readings when available.</p></section>
+      </div>
+      <div class="story-footer"><a class="text-link" href="index.html#tinkering">Back to projects ↑</a></div>
+    </main>
+    <footer class="site-footer"><p>© 2026 Samuel Regelbrugge</p><a href="index.html#top">Back to the portfolio ↑</a></footer>
+  </body>
+</html>

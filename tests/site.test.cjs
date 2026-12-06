@@ -665,6 +665,14 @@ test("career timeline highlights one current role and preserves chronological da
   const career = html.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.equal((career.match(/class="timeline-card"/g) || []).length, 3);
   assert.equal((career.match(/class="career-now">Current role</g) || []).length, 1);
+  assert.deepEqual([...career.matchAll(/class="career-outcome-label">Outcome<\/span><span>([^<]+)<\/span>/g)].map(match => match[1]),
+    [
+      "Tuned security detections across multiple alert categories, reducing false positives and alert fatigue while improving alert fidelity.",
+      "Tested LLM security against the OWASP Top 10 for LLMs and delivered client findings.",
+      "Led hardware deployments and automated backups for critical infrastructure.",
+    ]);
+  assert.equal((career.match(/class="career-outcome"/g) || []).length, 3);
+  assert.match(css, /timeline-item:not\(:last-child\)::after/);
   assert.deepEqual([...career.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]),
     ["2025-07", "2024-06", "2024-11", "2023-05", "2024-05"]);
   assert.match(career, /Joined Equity Residential in July 2025; continued in the role/);
@@ -672,7 +680,7 @@ test("career timeline highlights one current role and preserves chronological da
 });
 
 test("all pages and generated posts use the current shared headshot icon", () => {
-  const pages = ["index.html", "field-lab.html", "work.html", "rpm.html",
+  const pages = ["index.html", "field-lab.html", "work.html", "rpm.html", "samgpt.html",
     "public/rpm-preview.html", "cookie-challenge.html", "misc/index.html",
     "blog/index.html", "blog/editor.html", "blog/post.html", "tools/blog.py"];
   for (const name of pages) {
