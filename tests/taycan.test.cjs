@@ -42,7 +42,25 @@ test("Misc. alternates mint and amber and gives the linked Taycan price its own 
   const page = read("index.html");
   const rows = [...page.matchAll(/<section class="(misc-entry[^"]*)"[^>]*>\s*<p class="misc-index" aria-hidden="true">(\d{2}) \/<\/p>/g)];
   assert.deepEqual(rows.map(([,cls, number]) => [number, cls.includes("misc-entry--amber")]),
-    [["01",false],["02",true],["03",false],["04",true],["05",false]]);
+    [["01",false],["02",true],["03",false],["04",true],["05",false],["06",true],["07",false],["08",true]]);
   assert.match(page, /id="taycan-price"[^>]*>\$134,970<\/a>\s*<details[^>]*>\s*<summary>/);
   assert.match(page, /A yellow Porsche Taycan.*lowest verified used listing/);
+});
+
+test("the new static cards reveal the measurement without the lore", () => {
+  const page = read("index.html");
+  const expected = [
+    ["Gravitational Resistance", "V6", "Gravity is merely a suggestion.", "A difficulty grade on the V-scale used in bouldering."],
+    ["Chromatic Preferences", "<code>\\e[93m</code>", "Objectively correct.", "The ANSI escape sequence for bright yellow terminal text."],
+    ["In Memoriam", "3090", "Gone too soon.", "24 GB of GDDR6X. Released September 2020."],
+  ];
+  for (const [title, value, caption, detail] of expected) {
+    const card = page.split('aria-label="' + title + '"')[1]?.split("</section>")[0];
+    assert.ok(card, title);
+    const [summary, reveal] = card.split("</summary>");
+    assert.ok(summary.includes('<span class="misc-value">' + value + '</span>'), title);
+    assert.ok(summary.includes(caption), title);
+    assert.ok(!summary.includes(detail), title);
+    assert.ok(reveal.includes('<p>' + detail + '</p>'), title);
+  }
 });
