@@ -1,0 +1,46 @@
+.misc {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 88% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 41rem), var(--bg);
+}
+.misc-shell {width: min(49rem, calc(100% - 2.5rem)); margin: auto; padding: 1.5rem 0 4rem}
+.misc-bar {display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); font: .82rem/1.5 var(--mono)}
+.misc-path, .misc-index {color: var(--accent); font-family: var(--mono)}
+.misc-bar a {display: inline-flex; align-items: center; min-height: 44px; color: var(--muted)}
+.misc-bar a:hover, .misc-album:hover .misc-music-link {color: var(--accent)}
+.misc-intro {padding: clamp(3rem, 9vw, 6rem) 0 clamp(2rem, 6vw, 4rem)}
+.misc-intro h1 {max-width: 11ch; font-size: clamp(3rem, 9.4vw, 6.5rem); line-height: .94; letter-spacing: -.075em}
+.misc-intro h1 em {color: var(--accent); font-style: normal}
+.misc-intro p {font-size: 1rem; max-width: 37ch; margin-top: 1.35rem}
+.misc-entry {display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .85rem; border-top: 1px solid var(--line); padding: 1.2rem 0}
+.misc-index {font-size: .78rem; padding-top: .2rem}
+.misc-isk summary {position: relative; display: grid; justify-items: start; gap: .25rem; cursor: pointer; list-style: none; padding-bottom: .35rem}
+.misc-isk summary::-webkit-details-marker {display:none}
+.misc-currency {font: .83rem/1.5 var(--mono); letter-spacing: .09em; color: var(--muted)}
+.misc-value {color: var(--accent); font: 500 clamp(2.75rem, 8vw, 5rem)/1.04 var(--display); letter-spacing: -.06em; font-variant-numeric: tabular-nums}
+.misc-quiet {color: var(--muted); font-size: .89rem}
+.misc-reveal::before {content: "+"; margin-inline-start: .5rem; color: var(--accent); font-family: var(--mono)}
+.misc-isk[open] .misc-reveal::before {content: "−"}
+.misc-detail {padding: .75rem 0 .35rem; max-width: 42ch; font-size: .89rem}
+.misc-detail p + p {margin-top: .6rem}
+.misc-detail a, .misc-music-link {text-decoration: underline; text-underline-offset: .18em}
+.misc-album {display: flex; align-items: center; gap: clamp(.75rem, 3vw, 1.5rem); width: fit-content}
+.misc-cover {display: block; flex: none; width: clamp(3.75rem, 16vw, 7rem); aspect-ratio: 1; overflow: hidden; border-radius: .25rem; background: radial-gradient(circle, var(--surface) 19%, var(--accent) 20%, var(--surface) 22%, var(--surface) 35%, var(--line) 36%, var(--surface) 38%)}
+.misc-cover img {width: 100%; height: 100%; object-fit: cover}
+.misc-album-copy {display: grid; gap: .18rem}
+.misc-album-title {font: 500 clamp(1.2rem, 3vw, 1.8rem)/1.2 var(--display)}
+@media (max-width: 440px) {
+  .misc-shell {width: calc(100% - 2rem)}
+  .misc-entry {grid-template-columns: 1.65rem minmax(0, 1fr); gap: .45rem}
+  .misc-bar {font-size: .75rem}
+}
+
+.misc-entry--amber :is(.misc-index, .misc-value), .misc-entry--amber .misc-reveal::before {color: var(--amber)}
+
+.misc-taycan-copy {display: grid; justify-items: start; gap: .25rem}
+.misc-taycan .misc-price {display: inline-flex; align-items: center; min-height: 44px; text-decoration: none}
+.misc-taycan .misc-price:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .13em}
+
+.misc-isk-chart {margin: .9rem 0 0; padding: .65rem .8rem .25rem; border: 1px solid var(--line); border-radius: .5rem; color: var(--accent); max-width: 24rem}
+.misc-isk-chart figcaption {color: var(--muted); font: .75rem/1.4 var(--mono)}
+.misc-isk-chart figcaption span {display: block; margin-top: .2rem}
+.misc-isk-chart svg {display: block; width: 100%; height: auto}

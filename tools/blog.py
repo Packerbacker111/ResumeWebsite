@@ -135,7 +135,7 @@ def shell(title, description, content, relative="../", extra_script=""):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="{esc(description)}" /><title>{esc(title)} | Samuel Regelbrugge</title>
-<link rel="icon" href="{relative}favicon.ico" /><link rel="stylesheet" href="{relative}style.css" />
+<link rel="icon" href="{relative}favicon.ico?v=headshot" /><link rel="stylesheet" href="{relative}style.css" />
 <script src="{relative}theme.js" defer></script>{extra_script}</head>
 <body><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><nav class="site-nav" aria-label="Primary navigation"><a class="brand" href="{relative}index.html"><span class="brand-monogram" aria-hidden="true">sr<span>.</span></span><span class="brand-name">Samuel Regelbrugge<span class="brand-subtitle">Security, with perspective.</span></span></a><a class="text-link" href="{relative}index.html">← Portfolio</a></nav></header>
